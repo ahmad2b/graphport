@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent UI</title>
+    <style>
+      :root { color-scheme: light dark; --gp-fg: #1f2328; --gp-muted: #656d76; --gp-line: #d0d7de; --gp-bg: transparent; --gp-accent: #0969da; }
+      :root[data-theme="dark"] { --gp-fg: #e6edf3; --gp-muted: #8d96a0; --gp-line: #30363d; --gp-accent: #4493f8; }
+      html, body { margin: 0; background: var(--gp-bg); color: var(--gp-fg); font: 14px/1.4 system-ui, sans-serif; }
+      #root { padding: 8px; display: grid; gap: 10px; }
+      .gp-bar { display: flex; justify-content: space-between; color: var(--gp-muted); font-size: 12px; }
+      .gp-approval { border: 1px solid var(--gp-line); border-radius: 10px; padding: 12px; display: grid; gap: 8px; }
+      .gp-approval button { font: inherit; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--gp-line); background: transparent; color: var(--gp-fg); cursor: pointer; margin-right: 6px; }
+      .gp-approval button.gp-primary { background: var(--gp-accent); border-color: var(--gp-accent); color: #fff; }
+      .gp-err { color: #cf222e; }
+      .gp-err button { font: inherit; margin-left: 6px; }
+      .gp-muted { color: var(--gp-muted); font-size: 13px; }
+      .gp-reply { white-space: pre-wrap; border-left: 3px solid var(--gp-line); padding: 2px 0 2px 10px; }
+    </style>
+    <!-- The plugin replaces this marker with each graph's LangGraph UI bundle. A unique tag, because
+         the closing head tag also occurs inside the inlined JS. Never write that tag in this comment:
+         Vite injects the app script before the first one it finds. -->
+    <meta name="graphport-agent-bundles" content="" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./agent-ui.tsx"></script>
+  </body>
+</html>

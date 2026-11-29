@@ -1,0 +1,20 @@
+{
+  "name": "graphport-widget",
+  "private": true,
+  "type": "module",
+  "description": "The screen page (MCP App) Graphport serves in ChatGPT and Claude. `npm run build` writes it into graphport-py.",
+  "scripts": {
+    "build": "vite build && node -e \"const fs=require('fs');const d='../graphport-py/graphport/static';fs.mkdirSync(d,{recursive:true});fs.copyFileSync('dist/agent-ui.html',d+'/agent-ui.html');console.log('copied to',d)\""
+  },
+  "devDependencies": {
+    "@langchain/langgraph-sdk": "^1.17.0",
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}
