@@ -1,0 +1,15 @@
+{
+  "graphs": {
+    "agent": "./main.py:graph"
+  },
+  "env": ".env",
+  "dependencies": [
+    "."
+  ],
+  "http": {
+    "app": "graphport:app"
+  },
+  "ui": {
+    "agent": "./ui.tsx"
+  }
+}

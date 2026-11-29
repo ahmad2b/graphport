@@ -1,0 +1,11 @@
+{
+  "name": "travel-planner-ui",
+  "private": true,
+  "description": "Dependencies of ui.tsx (LangGraph bundles it; React comes from the host page).",
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.12"
+  }
+}
