@@ -2,7 +2,7 @@
 
 **Turn your LangGraph agent into an app inside ChatGPT and Claude.**
 
-Graphport turns your LangGraph agent into an MCP App, so people use it inside ChatGPT and Claude the way you designed it.
+Graphport turns your LangGraph agent into an AI App, so people use it inside ChatGPT and Claude the way you designed it.
 
 <!-- video -->
 
