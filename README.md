@@ -4,7 +4,9 @@
 
 Graphport turns your LangGraph agent into an AI App, so people use it inside ChatGPT and Claude the way you designed it.
 
-<!-- video -->
+https://github.com/user-attachments/assets/67c9b960-f218-4d3d-b9f0-d3e8fd67eb06
+
+
 
 Your generative UI renders in the conversation, each `interrupt()` opens as a screen, and a click resumes the run with `Command(resume=...)`. Graphport mounts on your Agent Server with one line in `langgraph.json`, with no changes to your agent. 
 
