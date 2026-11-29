@@ -36,30 +36,22 @@ Graphport makes your agent an **app**. People use the whole agent, with its stat
 
 ## Get started
 
-Graphport runs inside a Python Agent Server (`langgraph-api` 0.18 or newer).
+Graphport runs inside a Python Agent Server (`langgraph-api` 0.18 or newer), straight from this repository:
 
-1. **Install it** in your agent's project:
+```bash
+git clone https://github.com/ahmad2b/graphport.git
+```
 
-   ```bash
-   uv add --editable /path/to/graphport/graphport-py
-   ```
+- **See it work.** [Run it locally](graphport-py/README.md#run-it-locally) with the travel planner, the agent in the video: start it, run the health check, and try it in ChatGPT.
+- **Add it to your agent.** [Add Graphport to your project](graphport-py/README.md#add-it-to-your-agent) and one line to your `langgraph.json`:
 
-2. **Add one line** to your `langgraph.json`:
+  ```json
+  "http": { "app": "graphport:app" }
+  ```
 
-   ```json
-   "http": { "app": "graphport:app" }
-   ```
+  Then [connect ChatGPT and Claude](graphport-py/README.md#connect-chatgpt-and-claude).
 
-3. **Connect it.** Give your server a public HTTPS address, allow it with
-   `GRAPHPORT_ALLOWED_HOSTS`, and add `https://<your-host>/graphport/mcp` as a plugin in ChatGPT or
-   Claude.
-
-> **Test data only for now.** Graphport has no sign-in yet: anyone who can reach your server can
-> run your agent and read its threads.
-
-To see it working first, run the [travel planner](graphport-py/examples/travel-planner/), the agent
-in the video. Setup, settings and the rules for building components for ChatGPT and Claude are in
-[graphport-py](graphport-py/README.md).
+Tools, settings and how Graphport serves your UI are in [graphport-py](graphport-py/README.md).
 
 ## Status
 
@@ -105,6 +97,11 @@ Built something with Graphport? Share it, it helps others see what's possible.
 - [GitHub](https://github.com/ahmad2b)
 - [X](https://x.com/mahmad2b) 
 - [LinkedIn](https://www.linkedin.com/in/ahmad2b)
+
+## Repository
+
+- [`graphport-py/`](graphport-py/): Graphport for LangGraph Python Agents, with the example agent and the health check.
+- [`widget/`](widget/): the source of the screen page Graphport serves inside ChatGPT and Claude.
 
 ## License
 
