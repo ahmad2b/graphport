@@ -1,0 +1,26 @@
+[project]
+name = "graphport"
+version = "0.1.0"
+description = "Put a LangGraph agent, with its own UI, inside ChatGPT and Claude (MCP + MCP Apps). Mount in langgraph.json."
+readme = "README.md"
+requires-python = ">=3.11"
+# Graphport runs inside the LangGraph server, on its MCP SDK: 2.0 or newer (LangGraph server 0.18+).
+dependencies = ["langgraph-sdk", "mcp>=2"]
+
+[dependency-groups]
+# What the example agents need to run locally (`uv sync` installs it).
+dev = [
+    "langgraph",
+    "langgraph-cli[inmem]",
+    # examples/travel-planner
+    "langchain",
+    "langchain-openai",
+    "python-dotenv",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["graphport"]
