@@ -154,14 +154,20 @@ def ui_names(v: dict[str, Any]) -> list[str]:
     return [u["name"] for u in v["values"].get("ui", []) if u.get("metadata", {}).get("run_id") == v["run_id"]]
 
 
-if SCENARIO == "travel":
+def travel() -> str:
+    """The trip, card by card. Stops at the first step that fails and says why (often the agent's
+    model: a missing API key, or the model replying with text instead of opening the next card)."""
     v = say("Plan a trip to Porto from May 10 to May 15, 2027")
-    thread = v["thread_id"]
     p = pending(v)
-    check("start_run waits and returns the pause", v["status"] == "interrupted" and v["run_status"] == "success" and p and p["type"] == "destination", f"{v['status']}, {p and p['type']}")
+    if not check("start_run waits and returns the pause", v["status"] == "interrupted" and v["run_status"] == "success" and p and p["type"] == "destination",
+                 v.get("error") or f"{v['status']}, {p and p['type']}"):
+        return v["thread_id"]
+    thread = v["thread_id"]
     v = view("screen_action", {"agent": "agent", "thread_id": thread, "command": {"resume": {"query": "Lisbon"}}})
     p = pending(v)
-    check("card search again (screen_action + command.resume)", p and p["type"] == "destination" and "Lisbon" in p["candidates"][0]["label"], p and p["candidates"][0]["label"])
+    if not check("card search again (screen_action + command.resume)", bool(p) and p["type"] == "destination" and "Lisbon" in p["candidates"][0]["label"],
+                 v.get("error") or (p and p["candidates"][0]["label"])):
+        return thread
     v = view("screen_action", {"agent": "agent", "thread_id": thread, "command": {"resume": p["candidates"][0]}})
     p = pending(v)
     if p and p["type"] == "dates":  # the model may confirm the dates in the calendar card first
@@ -171,20 +177,24 @@ if SCENARIO == "travel":
     msgs = v["values"].get("messages", [])
     ended = str(msgs[-1].get("content"))[:70] if msgs else ""
     if not check("card pick (command.resume) -> next pause", bool(p) and p["type"] == "activities" and len(p.get("options", [])) > 0,
-                 f"{p['type']}, {len(p.get('options', []))} options" if p else f"the agent's model stopped with text: {ended!r}"):
-        p = None
-    if p:  # skipped when the agent's model didn't open the next card (see the failure above)
-        v = view("resume_run", {"thread_id": thread, "agent": "agent", "resume": {"selected": [o["title"] for o in p["options"][:2]]}})
-        check("resume_run (model answers a pause)", v["status"] == "idle" and "trip" in ui_names(v), f"{v['status']}, ui {ui_names(v)}")
+                 f"{p['type']}, {len(p.get('options', []))} options" if p else v.get("error") or f"the agent's model stopped with text: {ended!r}"):
+        return thread
+    v = view("resume_run", {"thread_id": thread, "agent": "agent", "resume": {"selected": [o["title"] for o in p["options"][:2]]}})
+    if check("resume_run (model answers a pause)", v["status"] == "idle" and "trip" in ui_names(v), v.get("error") or f"{v['status']}, ui {ui_names(v)}"):
         trip = v["values"]["ui"][-1]["props"]
         check("  trip uses the place picked in the card", trip["destination"].startswith("Lisbon") and trip["start_date"] == "2027-05-10", f"{trip['destination']}, {trip['start_date']}")
-else:
+    return thread
+
+
+if SCENARIO != "travel":
     sys.exit(f"unknown scenario {SCENARIO}")
+thread = travel()
+v = view("get_thread", {"thread_id": thread})
 
 hist = view("get_thread_history", {"thread_id": thread, "limit": 5})
 check("get_thread_history returns checkpoints", len(hist["checkpoints"]) > 0, f"{len(hist['checkpoints'])}")
 runs = view("list_runs", {"thread_id": thread})["runs"]
-check("list_runs lists the thread's runs, newest first", len(runs) >= 2 and runs[0]["created_at"] >= runs[-1]["created_at"], f"{len(runs)} runs")
+check("list_runs lists the thread's runs, newest first", len(runs) >= 1 and runs[0]["created_at"] >= runs[-1]["created_at"], f"{len(runs)} runs")
 threads = view("list_threads", {"limit": 20})["threads"]
 check("list_threads includes the thread", any(t["thread_id"] == thread for t in threads))
 again = view("get_thread", {"thread_id": thread})

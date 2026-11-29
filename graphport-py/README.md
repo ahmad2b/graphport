@@ -32,10 +32,15 @@ key.
 2. **Start the example agent:**
 
    ```bash
-   cd examples/travel-planner && cp .env.example .env && npm install
+   cd examples/travel-planner && npm install
    ```
 
-   Put your key in `.env` (`OPENAI_API_KEY=...`), then:
+   ```bash
+   cp -i .env.example .env
+   ```
+
+   Put your key in `.env` (`OPENAI_API_KEY=...`). If you already have a `.env`, `cp -i` asks
+   before replacing it: answer `n` to keep yours. Then:
 
    ```bash
    uv run langgraph dev --no-browser --no-reload

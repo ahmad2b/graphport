@@ -43,10 +43,11 @@ You need an OpenAI API key, Node.js (LangGraph uses it to build `ui.tsx`) and
 [uv](https://docs.astral.sh/uv/).
 
 ```bash
-cp .env.example .env
+cp -i .env.example .env
 ```
 
-Set `OPENAI_API_KEY` in `.env` (the LangSmith keys are optional), then:
+Set `OPENAI_API_KEY` in `.env` (the LangSmith keys are optional). If you already have a `.env`,
+`cp -i` asks before replacing it: answer `n` to keep yours. Then:
 
 ```bash
 npm install

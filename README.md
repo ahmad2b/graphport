@@ -6,8 +6,6 @@ Graphport turns your LangGraph agent into an AI App, so people use it inside Cha
 
 https://github.com/user-attachments/assets/67c9b960-f218-4d3d-b9f0-d3e8fd67eb06
 
-
-
 Your generative UI renders in the conversation, each `interrupt()` opens as a screen, and a click resumes the run with `Command(resume=...)`. Graphport mounts on your Agent Server with one line in `langgraph.json`, with no changes to your agent. 
 
 Your agent reaches the [hundreds of millions of people](https://openai.com/index/introducing-apps-in-chatgpt/) who use ChatGPT and Claude, on the web, on their desktops and on their phones, without you building a frontend for any of them.
@@ -61,7 +59,19 @@ Works today in **ChatGPT on the web**. In **Claude**, your agent works through t
 UI didn't appear in our test. Phones aren't tested yet. Next: sign-in (which listing in ChatGPT's
 and Claude's directories usually needs), a PyPI release and a LangGraph.js version.
 
+## Contributing
+
+Issues and pull requests are welcome.
+
+## Repository
+
+- [`graphport-py/`](graphport-py/): Graphport for LangGraph Python Agents, with the example agent and the health check.
+- [`widget/`](widget/): the source of the screen page Graphport serves inside ChatGPT and Claude.
+
 ## Resources
+
+<details>
+<summary>LangGraph, MCP, ChatGPT and Claude docs</summary>
 
 **LangGraph**
 - [Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts): `interrupt()` and `Command(resume=...)`
@@ -80,31 +90,20 @@ and Claude's directories usually needs), a PyPI release and a LangGraph.js versi
 - [Building UI for ChatGPT](https://developers.openai.com/plugins/build/chatgpt-ui)
 - [Claude: adding custom plugins](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
 
-## Contributing
-
-Issues and pull requests are welcome.
-
-## Acknowledgements
-
-The travel planner's flow comes from [Canvas Callback](https://github.com/ahmad2b/canvas-callback).
-
-## Connect
-
-Putting a LangGraph agent in front of people inside ChatGPT or Claude? I'd love to hear what you're building, what works, what gets in your way and exchange ideas with the community.
-
-*Share Your Implementation*
-
-Built something with Graphport? Share it, it helps others see what's possible.
-
-- [GitHub](https://github.com/ahmad2b)
-- [X](https://x.com/mahmad2b) 
-- [LinkedIn](https://www.linkedin.com/in/ahmad2b)
-
-## Repository
-
-- [`graphport-py/`](graphport-py/): Graphport for LangGraph Python Agents, with the example agent and the health check.
-- [`widget/`](widget/): the source of the screen page Graphport serves inside ChatGPT and Claude.
+</details>
 
 ## License
 
 MIT
+
+## Connect
+
+Putting a LangGraph agent in front of people inside ChatGPT or Claude? I'd love to hear what you're
+building, what works and what gets in your way. Built something with Graphport? Share it: it helps
+others see what's possible.
+
+- [GitHub](https://github.com/ahmad2b)
+- [X](https://x.com/mahmad2b)
+- [LinkedIn](https://www.linkedin.com/in/ahmad2b)
+- ahmadshaukat_4@outlook.com
+- [Connect for a chat](https://cal.com/mahmad2b/15min)
